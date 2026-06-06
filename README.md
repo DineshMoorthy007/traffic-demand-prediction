@@ -23,19 +23,27 @@ This repository contains a complete, end-to-end solution for a traffic demand pr
 
 ## Project Structure
 
+The repository is structured to separate source code, data, and outputs. Note that the `dataset`, `models`, and other output files are included in the `.gitignore` and will not be present in the repository. They are generated locally when you run the script.
+
+**Repository Structure:**
 ```
 .
-├── dataset/
-│   ├── train.csv
-│   ├── test.csv
-│   └── sample_submission.csv
-├── models/
-│   └── catboost_model.cbm
 ├── .gitignore
 ├── README.md
-├── submission.csv
-├── feature_importance.png
 └── train.py
+```
+
+**Generated After Running `train.py`:**
+```
+.
+├── catboost_info/        # (CatBoost training logs)
+├── dataset/              # (Must be provided by the user)
+│   ├── train.csv
+│   └── test.csv
+├── models/
+│   └── catboost_model.cbm
+├── submission.csv
+└── feature_importance.png
 ```
 
 ## Problem Statement
@@ -102,7 +110,7 @@ A variety of new features are created to enhance the model's predictive power:
     ```
 
 3.  **Place the dataset:**
-    Ensure `train.csv` and `test.csv` are located in the `dataset/` folder.
+    Create a `dataset` folder in the root directory and place your `train.csv` and `test.csv` files inside it.
 
 4.  **Run the training pipeline:**
     ```bash
@@ -116,6 +124,9 @@ This will execute the entire pipeline: data loading, preprocessing, training, ev
 - The model achieves a strong performance on the validation set, with an **R² score of approximately 0.945**.
 - The final predictions for the test set are saved in `submission.csv`.
 - The trained model is saved to `models/catboost_model.cbm`.
+- The top 20 most important features are visualized below:
+
+![Feature Importance](https://i.postimg.cc/VNz964q5/feature-importance.png)
 
 ## Future Work
 

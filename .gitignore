@@ -47,3 +47,6 @@ feature_importance.png
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# CatBoost training logs
+catboost_info/
